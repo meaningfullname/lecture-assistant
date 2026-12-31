@@ -1,0 +1,51 @@
+{
+ "questions": 48,
+ "slides": 168,
+ "rows": [
+  {
+   "name": "1. TF-IDF по словам (baseline)",
+   "selected": false,
+   "Hit@1": 0.5,
+   "Hit@3": 0.6667,
+   "MRR": 0.5839,
+   "Lecture@1": 0.7083,
+   "ms_per_query": 2.3547
+  },
+  {
+   "name": "2. TF-IDF по символьным n-граммам",
+   "selected": false,
+   "Hit@1": 0.625,
+   "Hit@3": 0.7292,
+   "MRR": 0.6816,
+   "Lecture@1": 0.8125,
+   "ms_per_query": 2.2762
+  },
+  {
+   "name": "3. Слова + символы (гибрид)",
+   "selected": false,
+   "Hit@1": 0.6458,
+   "Hit@3": 0.6875,
+   "MRR": 0.6872,
+   "Lecture@1": 0.7917,
+   "ms_per_query": 2.1832
+  },
+  {
+   "name": "4. Гибрид + контекст слайда",
+   "selected": false,
+   "Hit@1": 0.5833,
+   "Hit@3": 0.7292,
+   "MRR": 0.6745,
+   "Lecture@1": 0.7292,
+   "ms_per_query": 2.1706
+  },
+  {
+   "name": "5. Гибрид + контекст + стоп-слова/словарь (финал)",
+   "selected": true,
+   "Hit@1": 0.625,
+   "Hit@3": 0.8125,
+   "MRR": 0.7186,
+   "Lecture@1": 0.8333,
+   "ms_per_query": 2.0839
+  }
+ ]
+}

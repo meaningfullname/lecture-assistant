@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d4d4a'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='16' text-anchor='middle' fill='white'>LA</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Lecture Assistant</span>
+      <span class="brand-course">AI Essentials</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="chat" role="tab">Вопросы</button>
+      <button class="tab" data-tab="quiz" role="tab">Квиз</button>
+      <button class="tab" data-tab="monitor" role="tab">Мониторинг</button>
+    </nav>
+    <div class="status" id="status"><span class="dot"></span><span id="status-text">подключение…</span></div>
+  </header>
+
+  <main>
+    <!-- ===== ВОПРОСЫ ===== -->
+    <section class="panel active" id="tab-chat">
+      <div class="chat" id="chat">
+        <div class="intro" id="intro">
+          <h1>Вопрос по лекциям</h1>
+          <p class="intro-meta"><span id="lectures-count">10</span> лекций · <span id="slides-count">168</span> слайдов</p>
+          <ol class="examples" id="examples">
+            <li><button class="example">Чем LoRA отличается от QLoRA?</button></li>
+            <li><button class="example">Зачем нужна дистилляция знаний?</button></li>
+            <li><button class="example">Сколько памяти занимает 7B модель в FP16?</button></li>
+            <li><button class="example">Что такое параллелизм по данным?</button></li>
+            <li><button class="example">Что такое TF-IDF?</button></li>
+            <li><button class="example">Что такое F1-мера?</button></li>
+          </ol>
+        </div>
+      </div>
+      <form class="composer" id="composer" autocomplete="off">
+        <textarea id="question" rows="1" maxlength="1000" placeholder="Например: как работает self-attention?"></textarea>
+        <button type="submit" id="send">Спросить</button>
+      </form>
+    </section>
+
+    <!-- ===== КВИЗ ===== -->
+    <section class="panel" id="tab-quiz">
+      <div class="page">
+        <div class="page-head">
+          <h2>Квиз</h2>
+          <div class="score">счёт <b id="quiz-score">0 / 0</b></div>
+        </div>
+        <div class="quiz-controls">
+          <select id="quiz-lecture"><option value="">Любая лекция</option></select>
+          <button class="btn" id="quiz-new">Новый вопрос</button>
+        </div>
+        <div id="quiz-box" class="quiz-card empty"></div>
+      </div>
+    </section>
+
+    <!-- ===== МОНИТОРИНГ ===== -->
+    <section class="panel" id="tab-monitor">
+      <div class="page">
+        <div class="page-head">
+          <h2>Мониторинг</h2>
+          <div class="score" id="uptime"></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="grid2">
+          <div class="block">
+            <h3>Лекции в ответах</h3>
+            <div id="bars" class="bars"></div>
+          </div>
+          <div class="block">
+            <h3>Время ответа</h3>
+            <div id="latency" class="latency"></div>
+          </div>
+        </div>
+        <div class="block">
+          <h3>Последние запросы</h3>
+          <div class="table-wrap"><table id="recent"><thead><tr>
+            <th>Время</th><th>Тип</th><th>Запрос</th><th>Результат</th><th class="num">мс</th>
+          </tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
